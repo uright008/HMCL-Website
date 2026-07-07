@@ -3,18 +3,149 @@
 <head>
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-<title>Hello Minecraft! Launcher (HMCL) | 官方介绍与下载</title>
-<meta content="免费、开源、跨平台的 Minecraft Java 版启动器——支持多版本管理、微软账户登录、整合包、Forge/Fabric/NeoForge/Quilt 等模组加载器。" name="description" />
-<meta content="HMCL, Hello Minecraft Launcher, Minecraft 启动器, Forge, Fabric, NeoForge, Quilt, 整合包, JVM, GPLv3" name="keywords" />
-<meta content="#0a0e14" name="theme-color" />
+
+<title>Hello Minecraft! Launcher (HMCL) · 免费开源的 Minecraft Java 版启动器</title>
+<meta name="description" content="HMCL 是一款免费、开源、跨平台的 Minecraft Java Edition 启动器，支持多版本管理、微软账户登录、整合包导入导出，以及 Forge、Fabric、NeoForge、Quilt、LiteLoader、OptiFine 等模组加载器的一键安装。" />
+<meta name="keywords" content="HMCL, Hello Minecraft Launcher, Hello Minecraft! Launcher, HMCL 下载, Minecraft 启动器, Minecraft launcher, Forge, Fabric, NeoForge, Quilt, LiteLoader, OptiFine, 整合包, modpack, JVM, 跨平台, GPLv3, 开源启动器" />
+<meta name="author" content="HMCL-dev" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow" />
+<meta name="theme-color" content="#0a0e14" />
+<meta name="application-name" content="Hello Minecraft! Launcher" />
+<meta name="apple-mobile-web-app-title" content="HMCL" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="color-scheme" content="dark" />
+
+<link rel="canonical" href="https://hmcl.tech/" />
+<link rel="alternate" hreflang="zh-CN" href="https://hmcl.tech/" />
+<link rel="alternate" hreflang="x-default" href="https://hmcl.tech/" />
+
 <link href="favicon.ico" rel="icon" sizes="48x48" />
 <link href="favicon.svg" rel="icon" type="image/svg+xml" />
 <link href="favicon-96x96.png" rel="icon" sizes="96x96" type="image/png" />
 <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
 <link href="site.webmanifest" rel="manifest" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Hello Minecraft! Launcher" />
+<meta property="og:title" content="Hello Minecraft! Launcher (HMCL) · 免费开源的 Minecraft Java 版启动器" />
+<meta property="og:description" content="跨平台、GPLv3 开源的 Minecraft Java Edition 启动器。多版本隔离、Forge/Fabric/NeoForge/Quilt 一键安装、整合包导入导出，专为模组玩家打造。" />
+<meta property="og:url" content="https://hmcl.tech/" />
+<meta property="og:image" content="https://hmcl.tech/media/hmcl-brand.png" />
+<meta property="og:image:alt" content="HMCL 品牌：合成台 + HMCL 字样" />
+<meta property="og:image:width" content="600" />
+<meta property="og:image:height" content="600" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hello Minecraft! Launcher (HMCL) · 免费开源 Minecraft 启动器" />
+<meta name="twitter:description" content="跨平台、GPLv3 开源的 Minecraft Java Edition 启动器，支持多版本管理、整合包与各类模组加载器。" />
+<meta name="twitter:image" content="https://hmcl.tech/media/hmcl-brand.png" />
+<meta name="twitter:image:alt" content="HMCL 品牌：合成台 + HMCL 字样" />
+
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com" rel="preconnect" />
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://hmcl.tech/#website",
+      "url": "https://hmcl.tech/",
+      "name": "Hello Minecraft! Launcher",
+      "alternateName": ["HMCL", "Hello Minecraft Launcher"],
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://hmcl.huangyuhui.net/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hmcl.tech/#org",
+      "name": "Hello Minecraft! Launcher",
+      "alternateName": "HMCL",
+      "url": "https://hmcl.tech/",
+      "logo": "https://hmcl.tech/media/hmcl-brand.png"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hello Minecraft! Launcher",
+      "alternateName": "HMCL",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows, Linux, macOS",
+      "softwareVersion": "3.15.2",
+      "downloadUrl": "https://hmcl.tech/#download",
+      "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+      "description": "免费、开源、跨平台的 Minecraft Java Edition 启动器，支持多版本管理、整合包与各类模组加载器。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": "https://hmcl.tech/#website" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "版本隔离管理",
+        "Forge / NeoForge / Fabric / Quilt / LiteLoader / OptiFine 一键安装",
+        "整合包导入导出（Curse、Modrinth、HMCL 自有格式）",
+        "微软账户、离线账户、authlib-injector 外置登录",
+        "JVM 参数与启动预设",
+        "深色 / 浅色主题与多语言切换"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "HMCL 是免费的吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全免费，且基于 GPLv3 协议开源，不含任何广告、弹窗或付费墙。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "杀毒软件提示 HMCL 是病毒，怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "杀毒软件启发式常对会下载代码的启动器误报。先做 SHA256 校验，再用你信任的渠道对照官方发布，需要时把白名单加进去即可。HMCL 的算法对外公开、可自行审查。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些模组加载器？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Forge、NeoForge、Fabric、Quilt、LiteLoader，以及面向 OptiFine 路线的流程，具体可用性随 Minecraft 版本而定，HMCL 会按版本自动筛选。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HMCL 能替代购买 Minecraft 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能。HMCL 只是工具，你仍需遵守 Mojang 与 Microsoft 对 Minecraft 的使用规则。请通过正规途径购买 Minecraft Java 版。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "三个下载文件有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": ".jar 是跨平台通用包，需本机已装 Java；.exe 是 Windows 可执行版本；.sh 是 Linux/macOS 上的 Shell 脚本，赋予执行权限后即可运行。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script type="module" src="/src/main.js"></script>
 </head>

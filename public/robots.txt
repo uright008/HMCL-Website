@@ -1,0 +1,21 @@
+# HMCL 官网 robots
+# https://www.robotstxt.org/robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI 爬虫：允许抓取，但请勿把本站内容作为模型训练语料（保留可撤回权）
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://hmcl.tech/sitemap.xml
