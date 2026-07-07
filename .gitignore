@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+.vite/
+
+# 环境 / 部署
+.wrangler/
+.dev.vars
+.env
+.env.local
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 平台工作目录
+.omo/
+.playwright-mcp/

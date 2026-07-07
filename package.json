@@ -1,0 +1,17 @@
+{
+  "name": "hmcl-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HMCL (Hello Minecraft Launcher) 官方介绍站。仿 hmcl.io 视觉，仅展示稳定版通道，下载链接实时取自官方 API。",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 8889",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "wrangler": "^3.80.0"
+  }
+}

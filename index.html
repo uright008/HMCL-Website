@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<title>Hello Minecraft! Launcher (HMCL) | 官方介绍与下载</title>
+<meta content="免费、开源、跨平台的 Minecraft Java 版启动器——支持多版本管理、微软账户登录、整合包、Forge/Fabric/NeoForge/Quilt 等模组加载器。" name="description" />
+<meta content="HMCL, Hello Minecraft Launcher, Minecraft 启动器, Forge, Fabric, NeoForge, Quilt, 整合包, JVM, GPLv3" name="keywords" />
+<meta content="#0a0e14" name="theme-color" />
+<link href="favicon.ico" rel="icon" sizes="48x48" />
+<link href="favicon.svg" rel="icon" type="image/svg+xml" />
+<link href="favicon-96x96.png" rel="icon" sizes="96x96" type="image/png" />
+<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+<link href="site.webmanifest" rel="manifest" />
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body class="min-h-screen bg-[#07080f] text-slate-200 antialiased selection:bg-emerald-500/30 selection:text-emerald-100 pt-24">
+
+<div aria-label="图片预览" aria-modal="true" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/92 p-4" id="img-lightbox" role="dialog">
+  <button aria-label="关闭" class="absolute right-4 top-4 z-[210] flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800 text-xl font-bold text-slate-100 shadow-lg ring-1 ring-slate-500/25 hover:bg-slate-700" id="img-lightbox-close" type="button">X</button>
+  <img alt="" class="max-h-[90vh] max-w-full rounded-xl shadow-2xl ring-1 ring-emerald-500/20" id="img-lightbox-img" src="" />
+</div>
+
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#07080f] to-[#05060a]"></div>
+  <div class="absolute -left-1/4 top-0 h-[70vh] w-[70vw] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+  <div class="absolute -right-1/4 top-1/3 h-[60vh] w-[60vw] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+  <div class="absolute bottom-0 left-1/3 h-[50vh] w-[50vw] rounded-full bg-violet-500/8 blur-[110px]"></div>
+  <div class="hmcl-grid-bg absolute inset-0 opacity-40"></div>
+  <div aria-hidden="true" class="absolute inset-0" id="particles"></div>
+</div>
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/5 hmcl-glass">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <a class="group flex items-center gap-3 shrink-0" href="index.html">
+      <div class="relative h-11 w-11 overflow-hidden rounded-lg ring-1 ring-emerald-500/30 shadow-lg shadow-emerald-900/40">
+        <img alt="HMCL logo" class="h-full w-full object-contain object-center" height="44" src="media/hmcl-brand.png" width="44" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+      </div>
+      <div class="leading-tight">
+        <p class="font-display text-sm font-bold tracking-tight text-white">Hello Minecraft Launcher</p>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-400/90">HMCL</p>
+      </div>
+    </a>
+    <nav aria-label="主导航" class="hidden items-center gap-0.5 text-xs font-semibold uppercase tracking-wider text-slate-400 lg:flex xl:gap-1">
+      <a class="rounded-lg px-2 py-2 text-slate-300 hover:bg-slate-600/25 hover:text-emerald-300 xl:px-3" href="#features">功能</a>
+      <a class="rounded-lg px-2 py-2 hover:bg-slate-600/25 hover:text-cyan-300 xl:px-3" href="#screenshots">界面</a>
+      <a class="rounded-lg px-2 py-2 hover:bg-slate-600/25 hover:text-emerald-300 xl:px-3" href="#performance">性能</a>
+      <a class="rounded-lg px-2 py-2 hover:bg-slate-600/25 hover:text-cyan-300 xl:px-3" href="#mods">模组</a>
+      <a class="rounded-lg px-2 py-2 hover:bg-slate-600/25 hover:text-emerald-300 xl:px-3" href="#security">安全</a>
+      <a class="rounded-lg px-2 py-2 hover:bg-slate-600/25 hover:text-slate-100 xl:px-3" href="#faq">FAQ</a>
+      <a class="rounded-lg px-2 py-2 text-slate-400 hover:bg-slate-600/25 hover:text-white xl:px-3" href="#download">下载</a>
+      <a class="rounded-lg px-2 py-2 text-slate-400 hover:bg-slate-600/25 hover:text-white xl:px-3" href="https://github.com/HMCL-dev/HMCL" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="flex shrink-0 items-center gap-2">
+      <a class="download-placeholder hmcl-btn-primary inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white" href="#download">立即下载</a>
+      <button aria-controls="mobile-nav" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-slate-800/35 p-2 text-slate-300 backdrop-blur lg:hidden" id="mobile-nav-btn" type="button">
+        <span class="sr-only">打开菜单</span>
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hidden border-t border-white/5 bg-[#0a0e14]/95 px-4 py-4 backdrop-blur-xl lg:hidden" id="mobile-nav">
+    <div class="flex flex-col gap-1 text-sm font-semibold text-slate-300">
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#features">功能</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#screenshots">界面截图</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#performance">性能</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#mods">模组</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#security">安全</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#faq">FAQ</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="#download">下载页</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-slate-600/25" href="https://github.com/HMCL-dev/HMCL" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="hmcl-content">
+
+<section class="relative min-h-[92vh] overflow-hidden px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pt-32">
+  <div class="pointer-events-none absolute left-6 top-32 hidden font-tech text-[10rem] font-black leading-none text-white/[0.03] sm:block">HM</div>
+  <div class="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-16">
+    <div class="relative z-10 text-center lg:text-left">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 shadow-lg shadow-emerald-900/20">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-sm bg-emerald-400 pixel-accent"></span>
+        GPLv3 开源启动器
+      </div>
+      <h1 class="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+        Hello Minecraft!<br />
+        <span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent">Launcher (HMCL)</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-slate-400 lg:mx-0 lg:max-w-lg">
+        Java 版 Minecraft 的<strong class="text-emerald-300">一站式启动器</strong>：隔离的版本目录、Forge 与 Fabric 等模组加载器、整合包导入导出、JVM 参数与启动预设，专为认真玩模组的玩家打造。
+      </p>
+      <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap lg:justify-start">
+        <a class="download-placeholder hmcl-cta-with-version hmcl-btn-primary inline-flex min-w-[220px] items-center justify-center gap-2 rounded-2xl px-8 py-4 text-base font-bold uppercase tracking-wide text-white" data-hmcl-prefer="jar" href="#download">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M4 21h16"></path></svg>
+          下载 HMCL<span data-hmcl-version-tag class="opacity-80 text-xs">稳定版</span>
+        </a>
+        <a class="hmcl-btn-secondary inline-flex min-w-[160px] items-center justify-center rounded-2xl px-6 py-4 text-sm font-bold uppercase tracking-wide text-slate-200" href="#features">了解功能</a>
+        <a class="hmcl-btn-secondary inline-flex min-w-[160px] items-center justify-center rounded-2xl px-6 py-4 text-sm font-bold uppercase tracking-wide text-slate-200" href="https://github.com/HMCL-dev/HMCL" target="_blank" rel="noopener">查看源码</a>
+      </div>
+      <dl class="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-3 text-center sm:gap-4 lg:mx-0 lg:text-left">
+        <div class="rounded-xl border border-white/10 bg-slate-900/50 p-3 sm:p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-widest text-slate-500">跨平台</dt>
+          <dd class="mt-1 font-display text-xs font-bold text-white sm:text-sm">Win · Linux · macOS</dd>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/50 p-3 sm:p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-widest text-slate-500">开源协议</dt>
+          <dd class="mt-1 font-display text-xs font-bold text-emerald-300 sm:text-sm">GPLv3</dd>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-900/50 p-3 sm:p-4">
+          <dt class="text-[10px] font-bold uppercase tracking-widest text-slate-500">加载器</dt>
+          <dd class="mt-1 font-display text-xs font-bold text-cyan-300 sm:text-sm">Forge · Fabric</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="relative z-10 mx-auto flex w-full max-w-lg items-center justify-center self-center lg:mx-0 lg:max-w-none">
+      <img alt="HMCL 品牌：合成台 + HMCL 字样" class="mx-auto block h-auto w-full max-w-[min(33rem,calc(100vw-2rem))] cursor-zoom-in object-contain lg:max-w-[33rem]" data-lightbox="media/hmcl-brand.png" src="media/hmcl-brand.png" />
+    </div>
+  </div>
+</section>
+
+<section aria-label="下载与版本" class="border-y border-white/5 bg-slate-950/50 py-10">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-8 px-4 text-center sm:justify-between sm:gap-12 sm:px-6 lg:px-8">
+    <div>
+      <p class="font-tech text-3xl font-bold text-white sm:text-4xl">免费</p>
+      <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-500">没有广告、弹窗或付费墙</p>
+    </div>
+    <div aria-hidden="true" class="hidden h-10 w-px bg-slate-700/30 sm:block"></div>
+    <div>
+      <p class="font-tech text-3xl font-bold text-cyan-300 sm:text-4xl">1.7 ~ 1.21+</p>
+      <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-500">主流 Minecraft 版本线全覆盖</p>
+    </div>
+    <div aria-hidden="true" class="hidden h-10 w-px bg-slate-700/30 sm:block"></div>
+    <div>
+      <p class="font-tech text-3xl font-bold text-emerald-300 sm:text-4xl" id="hmcl-stable-version">—</p>
+      <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-500">实时回显最新稳定版号</p>
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8" id="features">
+  <div class="mx-auto max-w-7xl">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-emerald-400/90">功能矩阵</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">为模组玩家而生的启动器</h2>
+      <p class="mt-4 text-slate-400">玻璃质感面板、清晰的层级、干脆的交互反馈。</p>
+    </div>
+    <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="hmcl-card hmcl-glass rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-lg">◇</div>
+        <h3 class="mt-4 font-display text-lg font-bold text-white">版本隔离</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">每个版本独立的工作目录、配置和崩溃日志，模组冲突时也能快速定位现场。</p>
+      </article>
+      <article class="hmcl-card hmcl-glass rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-lg">⬡</div>
+        <h3 class="mt-4 font-display text-lg font-bold text-white">加载器矩阵</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">一键安装 Forge、NeoForge、Fabric、Quilt、LiteLoader、OptiFine，自动匹配版本，互不干扰。</p>
+      </article>
+      <article class="hmcl-card hmcl-glass rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/10 text-lg">▣</div>
+        <h3 class="mt-4 font-display text-lg font-bold text-white">模组智能检索</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">内置搜索、筛选与版本兼容提示，少猜兼容表，多玩游戏。</p>
+      </article>
+      <article class="hmcl-card hmcl-glass rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-lg">◎</div>
+        <h3 class="mt-4 font-display text-lg font-bold text-white">JVM 调度舱</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">堆内存上限、高级 JVM 参数、为大整合包调优的启动预设——不再套用一套默认参数。</p>
+      </article>
+      <article class="hmcl-card hmcl-glass rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-lg">⎔</div>
+        <h3 class="mt-4 font-display text-lg font-bold text-white">跨平台一致体验</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">在 Windows、Linux、macOS 之间保持同一套启动器与版本目录，无需切换工具。</p>
+      </article>
+      <article class="hmcl-card hmcl-glass rounded-2xl border border-white/10 p-6 shadow-xl shadow-black/40">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-lg">◈</div>
+        <h3 class="mt-4 font-display text-lg font-bold text-white">可定制界面</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">界面密度与布局为长时间迭代整合包的玩家调校，长时间使用也不烧眼。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 border-t border-white/5 bg-gradient-to-b from-transparent to-slate-950/40 px-4 py-24 sm:px-6 lg:px-8" id="screenshots">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex flex-col gap-6 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+      <div>
+        <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-cyan-400/90">界面截图</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">真实界面，真实密度</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-sm text-slate-500 sm:mx-0">点击任意图片放大查看。所有图片均随仓库本地提供。</p>
+      </div>
+      <a class="hmcl-btn-secondary inline-flex self-center rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-slate-200 sm:self-auto" href="#download">立即下载体验</a>
+    </div>
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <img alt="HMCL 版本列表与导航" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/0cfb44e8ad68d50c5696ff9cc5c5600100b56558cd5c78a195642fce5cea9a4a_800.webp" src="media/0cfb44e8ad68d50c5696ff9cc5c5600100b56558cd5c78a195642fce5cea9a4a_800.webp" />
+      <img alt="HMCL 启动与下载设置" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/0f0b6b441081134c427000e241b95c69c6bf7996206aa8584abc90132fdd9225_800.webp" src="media/0f0b6b441081134c427000e241b95c69c6bf7996206aa8584abc90132fdd9225_800.webp" />
+      <img alt="HMCL 账户与档案区" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/2bab0dd8df25dba93b71056c3e6c790efe1a5bfe90c37834df844d9853f1529d_800.webp" src="media/2bab0dd8df25dba93b71056c3e6c790efe1a5bfe90c37834df844d9853f1529d_800.webp" />
+      <img alt="HMCL 启动参数与性能" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/62e0a20c8781b44a636818c485d2765e6344786a660c91f01b87706abcbbd7f3_800.webp" src="media/62e0a20c8781b44a636818c485d2765e6344786a660c91f01b87706abcbbd7f3_800.webp" />
+      <img alt="HMCL 模组与内容管理" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/698be1f9d33dcdae0f4af36f049a13ff54d0e0e389e46141ab2b87932c9d24c5_800.webp" src="media/698be1f9d33dcdae0f4af36f049a13ff54d0e0e389e46141ab2b87932c9d24c5_800.webp" />
+      <img alt="HMCL 主题与个性化" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/6ae78e43549c6cf959ad56a449c183fc09ea6a54b254c28322ec05898b336d64_800.webp" src="media/6ae78e43549c6cf959ad56a449c183fc09ea6a54b254c28322ec05898b336d64_800.webp" />
+      <img alt="HMCL 启动器布局" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/6ca03a3c0641dcce2e6874cf1a3dc89dc417a9e06b977e7c06d21b2240d8d964_800.webp" src="media/6ca03a3c0641dcce2e6874cf1a3dc89dc417a9e06b977e7c06d21b2240d8d964_800.webp" />
+      <img alt="HMCL 下载与版本管理" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/79ea9547a28234711d8f6f1b5b5c409518eaf13bb2c7641a0204a38d4ba19fe2_800.webp" src="media/79ea9547a28234711d8f6f1b5b5c409518eaf13bb2c7641a0204a38d4ba19fe2_800.webp" />
+      <img alt="HMCL 紧凑布局视图" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/9ef7bd55e8529130053d461a35a26be111e2e2fd510c6ceff2655196b0962a2b_800.webp" src="media/9ef7bd55e8529130053d461a35a26be111e2e2fd510c6ceff2655196b0962a2b_800.webp" />
+      <img alt="HMCL 下载导向面板" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/ba8c35294efdd3d708851389f2b3fc38f1183a9be45a1b234d880a191cc88b0d_800.webp" src="media/ba8c35294efdd3d708851389f2b3fc38f1183a9be45a1b234d880a191cc88b0d_800.webp" />
+      <img alt="HMCL 首次启动面板" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/c3dabae4b1bc0767e89906482570dbb78b0baa7b594e3da6b9724e50796993da_800.webp" src="media/c3dabae4b1bc0767e89906482570dbb78b0baa7b594e3da6b9724e50796993da_800.webp" />
+      <img alt="HMCL 界面细节面板" class="hmcl-card aspect-video w-full cursor-zoom-in rounded-xl border border-white/10 object-cover" data-lightbox="media/e37afcc543beb55017e6700f2a5e5bdfc4f27a4e02ffec6eb68b9da65071f613_800.webp" src="media/e37afcc543beb55017e6700f2a5e5bdfc4f27a4e02ffec6eb68b9da65071f613_800.webp" />
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8" id="why">
+  <div class="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
+    <div>
+      <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-emerald-400/90">为什么选择 HMCL</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">可信，从可审查的代码开始</h2>
+      <p class="mt-5 text-slate-400">HMCL 基于 GPLv3 协议开源，社区可以通读源码、推理行为，并在上游方向需要纠偏时发布分支。配合每次构建产物都做哈希校验，节奏与专业团队的工具链一致。</p>
+      <ul class="mt-8 space-y-4 text-sm text-slate-300">
+        <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-sm bg-emerald-400 pixel-accent"></span><span>安装路径透明，不会被埋在 %appdata% 里的神秘文件夹中。</span></li>
+        <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-sm bg-cyan-400 pixel-accent"></span><span>UI 为「白天读日志、晚上盯 Discord 公告」的模组玩家调校。</span></li>
+        <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-sm bg-violet-400 pixel-accent"></span><span>即使杀毒软件误报，也能像运维人员而不是论坛恐慌贴那样冷静应对。</span></li>
+      </ul>
+    </div>
+    <div class="hmcl-glass relative overflow-hidden rounded-2xl border border-white/10 p-8 shadow-2xl shadow-emerald-900/10">
+      <div class="absolute right-0 top-0 h-32 w-32 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <p class="font-tech text-xs font-bold uppercase tracking-widest text-slate-500">设计立场</p>
+      <p class="mt-4 font-display text-2xl font-bold text-white">严肃的默认值，清晰的反馈。</p>
+      <p class="mt-3 text-sm text-slate-400">我们尊重把 Minecraft 视作平台、而不只是周末顺手玩两局的玩家。HMCL 把界面装饰降到最低，把实用工具放到位。</p>
+      <div class="mt-8 grid grid-cols-2 gap-4">
+        <div class="rounded-xl border border-white/10 bg-black/30 p-4">
+          <p class="font-tech text-2xl font-bold text-emerald-300">01</p>
+          <p class="mt-1 text-xs font-semibold text-slate-400">隔离实验</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-black/30 p-4">
+          <p class="font-tech text-2xl font-bold text-cyan-300">02</p>
+          <p class="mt-1 text-xs font-semibold text-slate-400">校验完整性</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 border-t border-white/5 bg-slate-950/60 px-4 py-24 sm:px-6 lg:px-8" id="performance">
+  <div class="mx-auto max-w-7xl">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-cyan-400/90">性能</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">FPS 与帧时间，从启动器就开始</h2>
+      <p class="mt-4 text-slate-400">HMCL 不会凭空翻倍游戏内 FPS，它提供的是让帧时间优化<strong class="text-emerald-300">有机会成立</strong>的启动环境：正确的 Java、合理的堆内存、可控的参数、以及更少在关键时刻抢磁盘 IO 的后台下载。</p>
+    </div>
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <div class="hmcl-glass rounded-2xl border border-cyan-500/20 p-6 text-center shadow-lg shadow-cyan-900/10">
+        <p class="font-tech text-4xl font-black text-cyan-300">GC</p>
+        <p class="mt-2 font-display text-sm font-bold text-white">驯服分配抖动</p>
+        <p class="mt-2 text-xs text-slate-500">先理顺堆大小与整合包作者的推荐，再去折腾 JVM 参数。</p>
+      </div>
+      <div class="hmcl-glass rounded-2xl border border-emerald-500/20 p-6 text-center shadow-lg shadow-emerald-900/10">
+        <p class="font-tech text-4xl font-black text-emerald-300">IO</p>
+        <p class="mt-2 font-display text-sm font-bold text-white">让下载可预测</p>
+        <p class="mt-2 text-xs text-slate-500">集中下载控制，减少游戏运行中意外的磁盘 IO 抖动。</p>
+      </div>
+      <div class="hmcl-glass rounded-2xl border border-violet-500/20 p-6 text-center shadow-lg shadow-violet-900/10">
+        <p class="font-tech text-4xl font-black text-violet-300">CPU</p>
+        <p class="mt-2 font-display text-sm font-bold text-white">按需启动</p>
+        <p class="mt-2 text-xs text-slate-500">版本隔离让无关模组不会去劫持其它存档的线程。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8" id="mods">
+  <div class="mx-auto max-w-7xl">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-emerald-400/90">模组栈</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">玩家一眼就认得出的徽章</h2>
+    </div>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-200">Forge</span>
+      <span class="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-cyan-200">Fabric</span>
+      <span class="rounded-lg border border-teal-500/30 bg-teal-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-teal-200">NeoForge</span>
+      <span class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-sky-200">Quilt</span>
+      <span class="rounded-lg border border-slate-500/40 bg-slate-800/80 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-200">LiteLoader</span>
+      <span class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-200">OptiFine</span>
+      <span class="rounded-lg border border-violet-500/30 bg-violet-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-violet-200">整合包</span>
+    </div>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-sm text-slate-500">具体可用性随 Minecraft 版本与上游发布变动。HMCL 紧跟生态，让你少做手工拼接安装包的活儿。</p>
+  </div>
+</section>
+
+<section class="scroll-mt-24 border-t border-white/5 bg-gradient-to-b from-slate-950/80 to-[#07080f] px-4 py-24 sm:px-6 lg:px-8" id="security">
+  <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
+    <div class="hmcl-glass rounded-2xl border border-emerald-500/20 p-8 shadow-2xl">
+      <h2 class="font-display text-2xl font-extrabold text-white sm:text-3xl">务实的安全</h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-400">我们对每个二进制做 SHA256 校验。会下载代码的启动器难免被杀软启发式误判——阅读我们的指南，了解责任边界与应对方法，像运维一样判断误报，而不是像论坛恐慌贴那样手忙脚乱。</p>
+      <a class="mt-6 inline-flex rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-xs font-bold uppercase tracking-wide text-emerald-200 transition hover:bg-emerald-500/20" href="https://github.com/HMCL-dev/HMCL" target="_blank" rel="noopener">审查源代码</a>
+    </div>
+    <div class="space-y-4">
+      <div class="hmcl-glass rounded-xl border border-white/10 p-5">
+        <p class="font-display text-sm font-bold text-white">校验纪律</p>
+        <p class="mt-1 text-xs text-slate-500">对照官方公布的同名文件哈希值，逐位比对。</p>
+      </div>
+      <div class="hmcl-glass rounded-xl border border-white/10 p-5">
+        <p class="font-display text-sm font-bold text-white">供应链意识</p>
+        <p class="mt-1 text-xs text-slate-500">优先通过你信任的渠道下载，并把版本号与哈希在本地留档。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8" id="faq">
+  <div class="mx-auto max-w-3xl">
+    <div class="text-center">
+      <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-cyan-400/90">FAQ</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-white">快答，没废话</h2>
+    </div>
+    <div class="mt-10 space-y-3">
+      <details class="group hmcl-glass rounded-xl border border-white/10 open:border-emerald-500/30 open:shadow-lg open:shadow-emerald-900/20">
+        <summary class="cursor-pointer list-none px-5 py-4 font-display text-sm font-bold text-white marker:content-none [&::-webkit-details-marker]:hidden">杀毒软件提示 HMCL 是病毒，怎么办？</summary>
+        <div class="border-t border-white/5 px-5 pb-4 pt-3 text-sm text-slate-400">杀毒软件启发式常对会下载代码的启动器报警。先做 SHA256 校验，再用你信任的渠道对照官方发布，需要时把白名单加进去即可。HMCL 的算法对外公开、可自行审查。</div>
+      </details>
+      <details class="group hmcl-glass rounded-xl border border-white/10 open:border-emerald-500/30">
+        <summary class="cursor-pointer list-none px-5 py-4 font-display text-sm font-bold text-white">HMCL 能替代我购买 Minecraft 吗？</summary>
+        <div class="border-t border-white/5 px-5 pb-4 pt-3 text-sm text-slate-400">不能。HMCL 只是工具，你仍需遵守 Mojang 与 Microsoft 对 Minecraft 的使用规则。请通过正规途径购买 Minecraft Java 版。</div>
+      </details>
+      <details class="group hmcl-glass rounded-xl border border-white/10 open:border-emerald-500/30">
+        <summary class="cursor-pointer list-none px-5 py-4 font-display text-sm font-bold text-white">支持哪些模组加载器？</summary>
+        <div class="border-t border-white/5 px-5 pb-4 pt-3 text-sm text-slate-400">Forge、NeoForge、Fabric、Quilt、LiteLoader，以及面向 OptiFine 路线的流程，具体可用性随 Minecraft 版本而定。HMCL 会按版本自动筛选可用范围。</div>
+      </details>
+      <details class="group hmcl-glass rounded-xl border border-white/10 open:border-emerald-500/30">
+        <summary class="cursor-pointer list-none px-5 py-4 font-display text-sm font-bold text-white">三个下载文件有什么区别？</summary>
+        <div class="border-t border-white/5 px-5 pb-4 pt-3 text-sm text-slate-400"><code class="rounded bg-white/5 px-1 text-cyan-200">.jar</code> 是跨平台通用包，需本机已装 Java；<code class="rounded bg-white/5 px-1 text-cyan-200">.exe</code> 是 Windows 可执行版本；<code class="rounded bg-white/5 px-1 text-cyan-200">.sh</code> 是 Linux/macOS 上的 Shell 脚本，<code>chmod +x</code> 后即可运行。</div>
+      </details>
+      <details class="group hmcl-glass rounded-xl border border-white/10 open:border-emerald-500/30">
+        <summary class="cursor-pointer list-none px-5 py-4 font-display text-sm font-bold text-white">本站只展示稳定版？</summary>
+        <div class="border-t border-white/5 px-5 pb-4 pt-3 text-sm text-slate-400">是的。本站只展示 HMCL 官方 API 返回的稳定通道，开发版与历史版本请前往 <a class="text-emerald-300 hover:underline" href="https://github.com/HMCL-dev/HMCL/releases" target="_blank" rel="noopener">GitHub Releases</a> 自行获取。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="scroll-mt-24 border-t border-white/5 bg-slate-950/40 px-4 py-24 sm:px-6 lg:px-8" id="community">
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="font-tech text-xs font-bold uppercase tracking-[0.35em] text-violet-300/90">社区</p>
+    <h2 class="mt-3 font-display text-3xl font-extrabold text-white">和真正在做整合包的社区一起前行</h2>
+    <p class="mt-4 text-slate-400">HMCL 为那些在 Discord、局域网、社团里为成员配置 Java 版本的玩家而生。搭建社区据点、分享版本目录导出，让所有人都在同一套启动器上协作。</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a class="download-placeholder hmcl-btn-primary inline-flex rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-wide text-white" href="#download">立即下载</a>
+      <a class="hmcl-btn-secondary inline-flex rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-wide text-slate-200" href="https://github.com/HMCL-dev/HMCL" target="_blank" rel="noopener">查看源码 / 提交 Issue</a>
+    </div>
+    <p class="mt-6 text-xs text-slate-600">HMCL 由维护者与镜像分发。请通过你信任的渠道获取构建产物。</p>
+  </div>
+</section>
+
+<section class="scroll-mt-24 px-4 pb-28 pt-12 sm:px-6 lg:px-8" id="download">
+  <div class="mx-auto max-w-5xl">
+    <div class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-900/30 via-slate-900/80 to-cyan-900/25 p-10 text-center shadow-2xl shadow-emerald-900/30 sm:p-14">
+      <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl"></div>
+      <p class="relative font-tech text-xs font-bold uppercase tracking-[0.35em] text-emerald-300/90">下载 HMCL</p>
+      <h2 class="relative mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">获取最新稳定版</h2>
+      <p class="relative mx-auto mt-4 max-w-2xl text-slate-300">下载链接由 <code class="rounded bg-black/40 px-1 text-cyan-200">hmcl.huangyuhui.net/api/download_link</code> 实时拉取，仅展示稳定版。下载后请校验 SHA-256。</p>
+      <div class="relative mt-4">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-emerald-200">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+          稳定版 <span id="hmcl-stable-version-badge">—</span>
+        </span>
+      </div>
+      <div class="relative mt-8 flex flex-wrap justify-center gap-4">
+        <a class="download-placeholder hmcl-cta-with-version hmcl-btn-primary inline-flex min-w-[220px] items-center justify-center gap-2 rounded-2xl px-10 py-4 text-base font-black uppercase tracking-wide text-white" data-hmcl-prefer="jar" href="#download">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M4 21h16"></path></svg>
+          跨平台 .jar<span data-hmcl-version-tag class="text-xs opacity-80">稳定版</span>
+        </a>
+        <a class="hmcl-btn-secondary inline-flex min-w-[200px] items-center justify-center rounded-2xl px-8 py-4 text-sm font-bold uppercase tracking-wide text-slate-100" href="https://github.com/HMCL-dev/HMCL/releases" target="_blank" rel="noopener">查看发布说明</a>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 lg:grid-cols-3" id="hmcl-card-vault">
+
+      <div class="hmcl-glass rounded-2xl border border-white/10 p-6 shadow-lg" data-hmcl-platform="jar">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-xl">☕</div>
+          <div>
+            <p class="font-display text-sm font-bold text-white">.jar · 跨平台通用包</p>
+            <p class="text-xs text-slate-500">需本机已安装 Java 8+</p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-slate-400">版本：<span data-hmcl-file-version class="font-mono text-emerald-200">—</span></p>
+        <p data-hmcl-file-sha class="mt-1 text-xs text-slate-400">SHA-256：—</p>
+        <a data-hmcl-file-link class="download-placeholder hmcl-btn-primary mt-5 inline-flex w-full items-center justify-center rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white" data-hmcl-prefer="jar" href="#download">下载 .jar</a>
+      </div>
+
+      <div class="hmcl-glass rounded-2xl border border-white/10 p-6 shadow-lg" data-hmcl-platform="exe">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-xl">🪟</div>
+          <div>
+            <p class="font-display text-sm font-bold text-white">.exe · Windows 可执行</p>
+            <p class="text-xs text-slate-500">自带启动入口，双击运行</p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-slate-400">版本：<span data-hmcl-file-version class="font-mono text-emerald-200">—</span></p>
+        <p data-hmcl-file-sha class="mt-1 text-xs text-slate-400">SHA-256：—</p>
+        <a data-hmcl-file-link class="download-placeholder hmcl-btn-primary mt-5 inline-flex w-full items-center justify-center rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white" data-hmcl-prefer="exe" href="#download">下载 .exe</a>
+      </div>
+
+      <div class="hmcl-glass rounded-2xl border border-white/10 p-6 shadow-lg" data-hmcl-platform="sh">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-xl">🐧</div>
+          <div>
+            <p class="font-display text-sm font-bold text-white">.sh · Linux / macOS</p>
+            <p class="text-xs text-slate-500">赋予 +x 权限后执行</p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-slate-400">版本：<span data-hmcl-file-version class="font-mono text-emerald-200">—</span></p>
+        <p data-hmcl-file-sha class="mt-1 text-xs text-slate-400">SHA-256：—</p>
+        <a data-hmcl-file-link class="download-placeholder hmcl-btn-primary mt-5 inline-flex w-full items-center justify-center rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white" data-hmcl-prefer="sh" href="#download">下载 .sh</a>
+      </div>
+
+    </div>
+
+    <p class="mt-6 text-center text-xs text-slate-500">下载链接实时取自官方 API，仅展示稳定版。开发版与历史版本请前往 <a class="text-emerald-300 hover:underline" href="https://github.com/HMCL-dev/HMCL/releases" target="_blank" rel="noopener">GitHub Releases</a>。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-white/5 bg-black/40 py-14 backdrop-blur-xl">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3">
+          <img alt="HMCL logo" class="h-10 w-10 rounded-lg object-contain bg-black ring-1 ring-emerald-500/30" height="40" src="media/hmcl-brand.png" width="40" />
+          <p class="font-display font-bold text-white">Hello Minecraft Launcher</p>
+        </div>
+        <p class="mt-4 max-w-xl text-sm text-slate-500">本站为 HMCL 社区介绍站，仿照 hmcl.io 视觉风格。HMCL 是 GPLv3 开源项目，由 HMCL-dev 团队维护。Minecraft 是 Mojang AB 的商标，本站与 Mojang / Microsoft 无关联。</p>
+      </div>
+      <div>
+        <p class="font-tech text-[10px] font-bold uppercase tracking-widest text-slate-600">浏览</p>
+        <ul class="mt-3 space-y-2 text-sm text-slate-400">
+          <li><a class="transition hover:text-emerald-300" href="#features">功能</a></li>
+          <li><a class="transition hover:text-emerald-300" href="#screenshots">界面截图</a></li>
+          <li><a class="transition hover:text-emerald-300" href="#performance">性能</a></li>
+          <li><a class="transition hover:text-emerald-300" href="#security">安全</a></li>
+          <li><a class="transition hover:text-emerald-300" href="#faq">FAQ</a></li>
+          <li><a class="transition hover:text-emerald-300" href="#download">下载</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-tech text-[10px] font-bold uppercase tracking-widest text-slate-600">资源</p>
+        <ul class="mt-3 space-y-2 text-sm text-slate-400">
+          <li><a class="transition hover:text-emerald-300" href="https://docs.hmcl.net" target="_blank" rel="noopener">帮助文档</a></li>
+          <li><a class="transition hover:text-emerald-300" href="https://github.com/HMCL-dev/HMCL" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a class="transition hover:text-emerald-300" href="https://hmcl.huangyuhui.net" target="_blank" rel="noopener">官方网站</a></li>
+          <li><a class="transition hover:text-emerald-300" href="https://hmcl.huangyuhui.net/api/download_link" target="_blank" rel="noopener">下载 API</a></li>
+          <li><a class="transition hover:text-emerald-300" href="https://github.com/HMCL-dev/HMCL/releases" target="_blank" rel="noopener">发布说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-white/5 pt-6 text-center text-xs text-slate-600">
+      © <span id="year"></span> HMCL · Hello Minecraft Launcher · 本站为社区介绍站
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

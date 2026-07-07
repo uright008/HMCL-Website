@@ -1,0 +1,10 @@
+name = "hmcl-website"
+main = "worker/index.js"
+compatibility_date = "2026-07-07"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers Static Assets：把 Vite build 产出的 dist/ 作为静态资源托管
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
